@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Cultivation Guide</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #8BC34A;
+            --light: #F1F8E9;
+            --dark: #2E7D32;
+            --text: #212121;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .calculator {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .results {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--dark);
+            margin-top: 0;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background-color: var(--dark);
+        }
+        
+        .crop-card {
+            background: var(--light);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .crop-name {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .crop-desc {
+            font-size: 0.9rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .info-section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 40px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Smart Crop Cultivation Guide</h1>
+            <p class="tagline">Find the perfect crops for your soil conditions</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <section class="calculator">
+                <h2>Find Suitable Crops</h2>
+                <form id="cropForm">
+                    <div class="form-group">
+                        <label for="moisture">Soil Moisture Level</label>
+                        <select id="moisture" required>
+                            <option value="">Select moisture level</option>
+                            <option value="low">Low (Arid/Dry)</option>
+                            <option value="medium">Medium (Moderate)</option>
+                            <option value="high">High (Wet/Humid)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="soilType">Soil Type</label>
+                        <select id="soilType" required>
+                            <option value="">Select soil type</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="loamy">Loamy</option>
+                            <option value="clay">Clay</option>
+                            <option value="silt">Silt</option>
+                            <option value="peaty">Peaty</option>
+                            <option value="chalky">Chalky</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phLevel">Soil pH Level (optional)</label>
+                        <input type="number" id="phLevel" min="0" max="14" step="0.1" placeholder="Enter pH (0-14)">
+                    </div>
+                    
+                    <button type="submit">Find Recommended Crops</button>
+                </form>
+            </section>
+            
+            <section class="results" id="resultsSection">
+                <h2>Recommended Crops</h2>
+                <div id="resultsContainer">
+                    <p>Select your soil conditions to see recommended crops.</p>
+                </div>
+            </section>
+        </div>
+        
+        <section class="info-section">
+            <h2>Understanding Soil Conditions</h2>
+            <h3>Soil Moisture Levels</h3>
+            <p><strong>Low Moisture:</strong> Arid or dry soils that drain quickly. Suitable for drought-resistant crops.</p>
+            <p><strong>Medium Moisture:</strong> Balanced moisture retention. Ideal for most common crops.</p>
+            <p><strong>High Moisture:</strong> Wet or waterlogged soils. Requires crops that can tolerate excess water.</p>
+            
+            <h3>Soil Types</h3>
+            <p><strong>Sandy:</strong> Drains quickly, low nutrient retention. Good for root crops.</p>
+            <p><strong>Loamy:</strong> Ideal mix of sand, silt and clay. Suitable for most crops.</p>
+            <p><strong>Clay:</strong> Heavy, retains water. Good for water-loving plants.</p>
+            <p><strong>Silt:</strong> Fertile, holds moisture. Excellent for most vegetables.</p>
+            <p><strong>Peaty:</strong> High organic matter, acidic. Good for acid-loving plants.</p>
+            <p><strong>Chalky:</strong> Alkaline, free-draining. Suitable for specific crops.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Smart Crop Cultivation Guide | For educational purposes</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('cropForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const moisture = document.getElementById('moisture').value;
+            const soilType = document.getElementById('soilType').value;
+            const phLevel = parseFloat(document.getElementById('phLevel').value);
+            
+            // Get recommended crops based on inputs
+            const crops = getRecommendedCrops(moisture, soilType, phLevel);
+            
+            // Display results
+            displayResults(crops);
+        });
+        
+        function getRecommendedCrops(moisture, soilType, phLevel) {
+            // This is a simplified database - in a real app, this would be more comprehensive
+            const cropDatabase = [
+                // Low moisture crops
+                { name: "Millet", moisture: "low", soilTypes: ["sandy", "loamy"], phRange: [5.5, 7.5], desc: "Drought-resistant grain crop that thrives in poor soils." },
+                { name: "Sorghum", moisture: "low", soilTypes: ["sandy", "loamy"], phRange: [5.5, 8.5], desc: "Heat and drought tolerant cereal crop." },
+                { name: "Chickpea", moisture: "low", soilTypes: ["sandy", "loamy"], phRange: [6.0, 7.5], desc: "Nutritious legume that requires little water." },
+                { name: "Quinoa", moisture: "low", soilTypes: ["sandy", "loamy"], phRange: [6.0, 8.5], desc: "High-protein grain that tolerates dry conditions." },
+                
+                // Medium moisture crops
+                { name: "Wheat", moisture: "medium", soilTypes: ["loamy", "clay", "silt"], phRange: [6.0, 7.5], desc: "Staple cereal crop for moderate climates." },
+                { name: "Corn (Maize)", moisture: "medium", soilTypes: ["loamy", "silt"], phRange: [5.8, 7.0], desc: "Versatile crop needing good drainage." },
+                { name: "Soybean", moisture: "medium", soilTypes: ["loamy", "silt"], phRange: [6.0, 7.0], desc: "Protein-rich legume for rotation crops." },
+                { name: "Tomatoes", moisture: "medium", soilTypes: ["loamy", "silt"], phRange: [5.5, 7.0], desc: "Popular vegetable needing consistent moisture." },
+                
+                // High moisture crops
+                { name: "Rice", moisture: "high", soilTypes: ["clay", "silt"], phRange: [5.0, 7.5], desc: "Staple grain grown in flooded paddies." },
+                { name: "Taro", moisture: "high", soilTypes: ["clay", "silt", "peaty"], phRange: [5.5, 7.0], desc: "Tropical root crop for wet conditions." },
+                { name: "Watercress", moisture: "high", soilTypes: ["clay", "silt", "peaty"], phRange: [6.5, 7.5], desc: "Leafy green that grows in water." },
+                { name: "Cranberries", moisture: "high", soilTypes: ["peaty", "sandy"], phRange: [4.0, 5.5], desc: "Acid-loving fruit grown in bogs." },
+                
+                // Special soil type crops
+                { name: "Carrots", moisture: "medium", soilTypes: ["sandy"], phRange: [6.0, 6.8], desc: "Root vegetable that prefers loose, sandy soil." },
+                { name: "Potatoes", moisture: "medium", soilTypes: ["sandy", "loamy"], phRange: [4.8, 6.5], desc: "Tuber crop needing well-drained soil." },
+                { name: "Blueberries", moisture: "medium", soilTypes: ["peaty"], phRange: [4.0, 5.5], desc: "Acid-loving fruit requiring organic soil." },
+                { name: "Lavender", moisture: "low", soilTypes: ["chalky", "sandy"], phRange: [6.5, 8.0], desc: "Drought-tolerant herb for alkaline soils." }
+            ];
+            
+            // Filter crops based on moisture and soil type
+            let recommended = cropDatabase.filter(crop => 
+                crop.moisture === moisture && 
+                crop.soilTypes.includes(soilType)
+            );
+            
+            // Further filter by pH if provided
+            if (!isNaN(phLevel)) {
+                recommended = recommended.filter(crop => 
+                    phLevel >= crop.phRange[0] && 
+                    phLevel <= crop.phRange[1]
+                );
+            }
+            
+            return recommended;
+        }
+        
+        function displayResults(crops) {
+            const container = document.getElementById('resultsContainer');
+            
+            if (crops.length === 0) {
+                container.innerHTML = '<p>No crops found matching your criteria. Try adjusting your soil conditions.</p>';
+                return;
+            }
+            
+            let html = '<p>Based on your soil conditions, we recommend:</p>';
+            
+            crops.forEach(crop => {
+                html += `
+                    <div class="crop-card">
+                        <div class="crop-name">${crop.name}</div>
+                        <div class="crop-desc">${crop.desc}</div>
+                        <div class="crop-details">Ideal pH: ${crop.phRange[0]} - ${crop.phRange[1]}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
